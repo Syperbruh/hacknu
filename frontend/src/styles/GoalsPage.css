@@ -1,0 +1,256 @@
+
+:root{
+  --bg: #fbfdfd;
+  --card-bg: #ffffff;
+  --muted: #64748b;
+  --accent: #06b6d4;
+  --accent-2: #10b981; 
+  --primary: #2563eb;
+  --danger: #ef4444;
+  --soft-border: rgba(2,6,23,0.04);
+  --glass: rgba(255,255,255,0.8);
+  --shadow: 0 8px 24px rgba(2,6,23,0.06);
+}
+
+.goals-container {
+  padding: 2.25rem;
+  background: var(--bg);
+  min-height: 100vh;
+  box-sizing: border-box;
+  color: #0f172a;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.goal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: linear-gradient(180deg, var(--card-bg), #fbfdff);
+  border-radius: 16px;
+  padding: 1.25rem;
+  border: 1px solid var(--soft-border);
+  box-shadow: var(--shadow);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.goal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(2,6,23,0.08);
+}
+
+.goal-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.goal-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0;
+  color: #0f172a;
+}
+
+.goal-description {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+.goal-status > .text-sky-700,
+.goal-status .percent {
+  margin-left: auto;
+  font-weight: 700;
+  color: #2D9A86;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background-color: #f1f5f9;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 -2px 6px rgba(2,6,23,0.03);
+}
+
+.progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  width: 0%;
+  transition: width 0.7s cubic-bezier(.2,.9,.2,1);
+}
+
+.goal-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  align-items: center;
+}
+
+.button,
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.button.inline-flex,
+button.inline-flex {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.button.bg-sky-600,
+button.bg-sky-600 {
+  background: linear-gradient(90deg, #0ea5ff, #0369a1);
+  color: #fff;
+  padding: 8px 12px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(3,105,161,0.12);
+}
+
+.button.bg-sky-600:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.button.bg-red-500,
+button.bg-red-500 {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+  color: white;
+  padding: 8px 12px;
+  font-weight: 600;
+}
+
+.goal-card input[type="number"] {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e6eef8;
+  box-shadow: 0 6px 14px rgba(2,6,23,0.03);
+  width: 110px;
+}
+
+.goal-card .text-sm {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.add-goal-section {
+  border: 1px solid var(--soft-border);
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  padding: 20px;
+  border-radius: 14px;
+  margin-top: 1.5rem;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.04);
+}
+
+.add-goal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  color: #475569;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.field-input {
+  width: 95%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e6eef8;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.03);
+  background: #fff;
+  font-size: 14px;
+  color: #0f172a;
+  transition: box-shadow .18s ease, border-color .12s ease;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 8px 28px rgba(96,165,250,0.12);
+}
+
+.input-with-currency {
+  position: relative;
+}
+
+.input-with-currency .field-input {
+  padding-right: 48px;
+}
+
+.input-with-currency .currency {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #16a34a, #06b6d4);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(6,182,212,0.12);
+  cursor: pointer;
+}
+
+.btn-primary:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.btn-secondary {
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  border: 1px solid #e6eef8;
+  color: #0f172a;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.error-msg {
+  color: #b91c1c;
+  background: rgba(254,215,215,0.6);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+@media (max-width: 880px) {
+  .goals-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+  .input-with-currency .field-input { padding-right: 40px; }
+}
+
+@media (max-width: 520px) {
+  .goals-container { padding: 1rem; }
+  .goals-grid { gap: 1rem; }
+  .add-goal-section { padding: 14px; }
+  .field-input { padding: 8px; }
+}

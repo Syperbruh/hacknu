@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+:root {
+  --zaman-green: #2D9A86;
+  --zaman-solar: #EEFE6D;
+  --zaman-cloud: #FFFFFF;
+}
+
+body {
+  background: #f9fdfa;
+  color: #222;
+  font-family: system-ui, sans-serif;
+}

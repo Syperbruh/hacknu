@@ -1,0 +1,40 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  name      String?
+  email     String?   @unique
+  createdAt DateTime  @default(now())
+  accounts  Account[]
+}
+
+model Account {
+  id         Int         @id @default(autoincrement())
+  user       User        @relation(fields: [userId], references: [id])
+  userId     Int
+  name       String      // e.g. "Основной счёт", "Накопления", "Зарплатный"
+  type       String?     // salary, savings, card, other
+  balance    Int         @default(0) // integer cents/tenge
+  currency   String      @default("KZT")
+  createdAt  DateTime    @default(now())
+  transactions Transaction[]
+}
+
+model Transaction {
+  id         Int      @id @default(autoincrement())
+  account    Account  @relation(fields: [accountId], references: [id])
+  accountId  Int
+  amount     Int      // positive for income, negative for expense
+  type       String   // income | expense | transfer
+  category   String?  // зарплата, покупки и т.д.
+  note       String?
+  createdAt  DateTime @default(now())
+}

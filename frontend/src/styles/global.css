@@ -1,0 +1,242 @@
+.app-container {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(4px);
+  background: rgba(255,255,255,0.9); 
+  border-bottom: 1px solid rgba(2,6,23,0.06);
+}
+
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f766e; 
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+
+.nav-menu {
+  display: flex;
+  gap: 12px;             
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color .12s ease, color .12s ease, transform .08s ease;
+}
+
+.nav-link:hover {
+  background: rgba(6,182,212,0.06);
+  color: #065f46;
+  transform: translateY(-1px);
+}
+
+.active-nav-link {
+  background: linear-gradient(90deg,#059669,#06b6d4);
+  color: white !important;
+  box-shadow: 0 8px 24px rgba(6,182,212,0.12);
+}
+
+.nav-link:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(6,182,212,0.12);
+  border-radius: 10px;
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px 80px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .header-content { padding: 10px 14px; }
+  .logo { font-size: 1.05rem; }
+  .nav-menu { gap: 8px; }
+  .nav-link { padding: 7px 10px; font-size: 0.9rem; }
+}
+.accounts-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  box-sizing: border-box;
+}
+
+.accounts-page h2 {
+  color: #1e40af;
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+}
+
+.account-form-card {
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border: 1px solid rgba(2,6,23,0.04);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.04);
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.form-row.single { grid-template-columns: 1fr; } 
+
+.field-label {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.field-input, textarea.field-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6eef8;
+  box-shadow: 0 6px 14px rgba(2,6,23,0.03);
+  font-size: 14px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+textarea.field-input { min-height: 80px; resize: vertical; }
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg,#16a34a,#06b6d4);
+  color: white;
+  box-shadow: 0 10px 28px rgba(6,182,212,0.12);
+}
+
+.btn-ghost {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e6eef8;
+}
+
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.account-card {
+  background: #fff;
+  border: 1px solid rgba(2,6,23,0.04);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 150px;
+}
+
+.account-card .card-title {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 1.05rem;
+}
+
+.account-fields {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.account-fields .field {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.account-fields .value {
+  color: #065f46;
+  font-weight: 800;
+  margin-left: 6px;
+}
+
+.account-actions {
+  margin-top: auto; 
+  display: flex;
+  gap: 8px;
+}
+
+.btn-delete {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff6f6;
+  border: 1px solid #fee2e2;
+  color: #b91c1c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 22px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr; }
+  .accounts-grid { grid-template-columns: 1fr; }
+  .account-fields { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
